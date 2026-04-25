@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoterWise 2026 | AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Election_Commission_of_India_logo.svg" alt="ECI Logo" class="logo-img" onerror="this.style.display='none'">
+                <h1>VoterWise <span class="tag">2026</span></h1>
+            </div>
+            <div class="accessibility-controls">
+                <select id="language-select" class="btn-acc" aria-label="Select Language" style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.9rem; outline: none;">
+                    <option value="en" style="color: #000;">English</option>
+                    <option value="hi" style="color: #000;">हिंदी (Hindi)</option>
+                    <option value="mr" style="color: #000;">मराठी (Marathi)</option>
+                    <option value="gu" style="color: #000;">ગુજરાતી (Gujarati)</option>
+                    <option value="bn" style="color: #000;">বাংলা (Bengali)</option>
+                    <option value="te" style="color: #000;">తెలుగు (Telugu)</option>
+                    <option value="ta" style="color: #000;">தமிழ் (Tamil)</option>
+                    <option value="ur" style="color: #000;">اردو (Urdu)</option>
+                    <option value="kn" style="color: #000;">ಕನ್ನಡ (Kannada)</option>
+                </select>
+                <button id="contrast-toggle" class="btn-acc" aria-label="Toggle High Contrast">
+                    <span class="icon">🌓</span> <span data-simple="ContrastMode">High Contrast</span>
+                </button>
+                <button id="lang-toggle" class="btn-acc" aria-label="Toggle Simplified Language">
+                    <span class="icon">📖</span> <span data-simple="SimpleLang">Simple English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <p class="hero-sub" data-i18n="ElectionHelp" data-simple="ElectionHelp">Your smart assistant for the 2026 Assembly Elections.</p>
+        
+        <div class="grid-layout">
+            <!-- Timeline Engine -->
+            <section class="card timeline-section" aria-labelledby="timeline-title">
+                <h2 id="timeline-title" data-i18n="PollDates" data-simple="PollDates">📅 Polling Schedule</h2>
+                <div class="input-group">
+                    <label for="state-select" data-i18n="PickState" data-simple="PickState">Select your state:</label>
+                    <select id="state-select">
+                        <option value="" disabled selected>-- Choose State --</option>
+                        <!-- Populated dynamically via app.js -->
+                    </select>
+                </div>
+                <div id="timeline-display" class="timeline-display hidden">
+                    <!-- Phases populated dynamically -->
+                </div>
+                <!-- Jargon example -->
+                <p class="jargon-info">Make sure to check if the <span class="jargon" data-term="MCC">MCC</span> is active in your area.</p>
+            </section>
+
+            <!-- Journey Generator -->
+            <section class="card generator-section full-width" aria-labelledby="generator-title">
+                <h2 id="generator-title" data-i18n="Personalize">⚙️ Personalize Your Journey</h2>
+                <div class="input-group">
+                    <label>Are you a First-Time Voter?</label>
+                    <select id="voter-type-select">
+                        <option value="first">Yes, I am a first-time voter</option>
+                        <option value="experienced">No, I have voted before</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Voter Roadmap -->
+            <section class="card roadmap-section full-width" aria-labelledby="roadmap-title">
+                <h2 id="roadmap-title" data-i18n="Roadmap" data-simple="Steps">📍 Voter Roadmap</h2>
+                <div class="roadmap-ui">
+                    <div class="step-progress">
+                        <div class="progress-bar" id="roadmap-progress"></div>
+                    </div>
+                    <div class="step-nodes" id="step-nodes">
+                        <div class="node active" data-index="1">1</div>
+                        <div class="node" data-index="2">2</div>
+                        <div class="node" data-index="3">3</div>
+                        <div class="node" data-index="4">4</div>
+                        <div class="node" data-index="5">5</div>
+                        <div class="node" data-index="6">6</div>
+                    </div>
+                    <div class="step-content" id="step-content">
+                        <!-- Dynamic Content -->
+                    </div>
+                    <div class="step-actions">
+                        <button id="prev-step" class="btn btn-secondary" disabled>Back</button>
+                        <button id="next-step" class="btn btn-primary">Next Step</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Voter Readiness Calculator -->
+            <section class="card calculator-section" aria-labelledby="calc-title">
+                <h2 id="calc-title" data-i18n="Quiz" data-simple="Quiz">✅ Readiness Calculator</h2>
+                <div class="calc-layout">
+                    <div class="quiz-area" id="quiz-area">
+                        <p id="question-text">Do you have a valid <span class="jargon" data-term="EPIC">EPIC</span> card?</p>
+                        <div class="quiz-actions">
+                            <button class="btn btn-yes" onclick="answerQuiz(true)">Yes</button>
+                            <button class="btn btn-no" onclick="answerQuiz(false)">No</button>
+                        </div>
+                    </div>
+                    <div class="score-area">
+                        <div class="circular-progress" id="score-circle">
+                            <div class="inner-circle" id="score-text">0%</div>
+                        </div>
+                        <p class="score-label" data-i18n="ReadyScore" data-simple="ReadyScore">Ready Score</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fake News Shield -->
+            <section class="card fakenews-section full-width" aria-labelledby="shield-title">
+                <h2 id="shield-title" data-i18n="CheckMyths" data-simple="CheckMyths">🛡️ Fake News Shield</h2>
+                <p>Verify information against <span class="jargon" data-term="EVM">EVM</span> and <span class="jargon" data-term="VVPAT">VVPAT</span> guidelines.</p>
+                <div class="shield-ui">
+                    <select id="myth-select">
+                        <option value="" disabled selected>-- Select a common rumor to verify --</option>
+                    </select>
+                    <div id="reality-box" class="reality-box hidden">
+                        <h4>ECI Reality:</h4>
+                        <p id="reality-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Polling Day Planner -->
+            <section class="card planner-section full-width" aria-labelledby="planner-title">
+                <h2 id="planner-title" data-i18n="Planner">🗓️ Polling Day Logistics Planner</h2>
+                <div class="planner-layout">
+                    <div class="planner-inputs">
+                        <p>Let's make a solid plan so you don't miss out on voting day.</p>
+                        <select id="plan-time">
+                            <option value="">When will you go?</option>
+                            <option value="Morning (7 AM - 10 AM)">Morning (Beat the crowd)</option>
+                            <option value="Afternoon (1 PM - 4 PM)">Afternoon</option>
+                            <option value="Evening (4 PM - 6 PM)">Evening (Right before close)</option>
+                        </select>
+                        <select id="plan-transport">
+                            <option value="">How are you getting there?</option>
+                            <option value="walking">Walking</option>
+                            <option value="driving">Driving / Riding</option>
+                            <option value="public transit">Public Transit / Auto</option>
+                        </select>
+                        <button id="btn-generate-plan" class="btn btn-primary">Generate My Plan</button>
+                    </div>
+                    <div id="plan-output" class="plan-output hidden">
+                        <!-- Output populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mock EVM Simulator -->
+            <section class="card evm-section full-width" aria-labelledby="evm-title">
+                <h2 id="evm-title" data-i18n="EVMTitle">🗳️ Mock EVM & VVPAT Simulator</h2>
+                <p>Beat "booth stage fright" by trying this interactive demo of the real Electronic Voting Machine.</p>
+                
+                <div class="evm-container">
+                    <!-- EVM Unit -->
+                    <div class="evm-machine">
+                        <div class="evm-header">Election Commission of India</div>
+                        <div class="evm-body">
+                            <div class="candidate-row" onclick="castMockVote(1, 'Candidate A (Star)')">
+                                <div class="candidate-info">1. Candidate A <span>⭐</span></div>
+                                <div class="evm-light" id="light-1"></div>
+                                <div class="evm-button"></div>
+                            </div>
+                            <div class="candidate-row" onclick="castMockVote(2, 'Candidate B (Tree)')">
+                                <div class="candidate-info">2. Candidate B <span>🌲</span></div>
+                                <div class="evm-light" id="light-2"></div>
+                                <div class="evm-button"></div>
+                            </div>
+                            <div class="candidate-row" onclick="castMockVote(3, 'NOTA')">
+                                <div class="candidate-info">3. <span class="jargon" data-term="NOTA">NOTA</span> <span>❌</span></div>
+                                <div class="evm-light" id="light-3"></div>
+                                <div class="evm-button nota-btn"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VVPAT Unit -->
+                    <div class="vvpat-machine">
+                        <div class="vvpat-header"><span class="jargon" data-term="VVPAT">VVPAT</span> Screen</div>
+                        <div class="vvpat-glass">
+                            <div class="vvpat-slip hidden" id="mock-slip">
+                                <span class="slip-text">Voted For:</span>
+                                <strong id="slip-candidate">...</strong>
+                            </div>
+                        </div>
+                        <p class="vvpat-desc">Slip visible for 7 seconds</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>Built for PromptWars 2026 • AI-Powered Electoral Literacy</p>
+    </footer>
+
+    <!-- Jargon Tooltip Container -->
+    <div id="tooltip-container" class="tooltip hidden"></div>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chatbot-widget" class="chatbot-widget">
+        <div class="chatbot-header" id="chatbot-toggle">
+            <span>🤖 VoterWise AI</span>
+            <span id="chatbot-icon">💬</span>
+        </div>
+        <div class="chatbot-body hidden" id="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot" data-i18n="ChatbotHello">Hello! I'm VoterWise AI. Ask me about EVMs, VVPAT, polling dates, or voter registration!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question..." aria-label="Chat input">
+                <button id="send-chat" class="btn btn-primary" aria-label="Send Message">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Translate Widget -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,gu,bn,te,ta,ur,kn',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

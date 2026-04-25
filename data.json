@@ -1,0 +1,113 @@
+{
+  "elections": [
+    {
+      "state": "Tamil Nadu",
+      "status": "upcoming",
+      "phases": [
+        { "name": "Single Phase Polling", "date": "April 23, 2026" },
+        { "name": "Counting Day / Results", "date": "May 04, 2026" }
+      ],
+      "milestones": [
+        "Issue of Notification: March 29, 2026",
+        "Last Date of Nomination: April 05, 2026"
+      ]
+    },
+    {
+      "state": "West Bengal",
+      "status": "upcoming",
+      "phases": [
+        { "name": "Phase 1 Polling", "date": "April 22, 2026" },
+        { "name": "Phase 2 Polling", "date": "April 29, 2026" },
+        { "name": "Phase 3 Polling", "date": "May 02, 2026" },
+        { "name": "Counting Day / Results", "date": "May 04, 2026" }
+      ],
+      "milestones": [
+        "Phase 1 Notification: March 27, 2026",
+        "Phase 3 Campaign Ends: April 30, 2026"
+      ]
+    },
+    {
+      "state": "Kerala",
+      "status": "completed",
+      "phases": [
+        { "name": "Single Phase Polling", "date": "April 15, 2026" },
+        { "name": "Counting Day / Results", "date": "May 04, 2026" }
+      ],
+      "milestones": []
+    },
+    {
+      "state": "Assam",
+      "status": "upcoming",
+      "phases": [
+        { "name": "Phase 1 Polling", "date": "April 20, 2026" },
+        { "name": "Counting Day / Results", "date": "May 04, 2026" }
+      ],
+      "milestones": []
+    },
+    {
+      "state": "Puducherry",
+      "status": "upcoming",
+      "phases": [
+        { "name": "Single Phase Polling", "date": "April 23, 2026" },
+        { "name": "Counting Day / Results", "date": "May 04, 2026" }
+      ],
+      "milestones": []
+    }
+  ],
+  "roadmap": [
+    {
+      "title": "Step 1: Check Eligibility & Register",
+      "content": "<p>Voting is your constitutional right, but you must be registered first.</p><ul><li><strong>Eligibility:</strong> You must be an Indian citizen and 18+ years old on January 1st of the election year.</li><li><strong>Registration:</strong> Fill out <strong>Form 6</strong> on the <span class='jargon' data-term='NVSP'>NVSP</span> portal or the Voter Helpline App.</li><li><strong>Address Change:</strong> Use Form 8 if you moved to a different constituency.</li></ul>"
+    },
+    {
+      "title": "Step 2: Verify Electoral Roll",
+      "content": "<p>Do not assume you can vote just because you have an EPIC card!</p><ul><li>Your name <strong>must</strong> be on the active Electoral Roll.</li><li><strong>How to check:</strong> Search by your EPIC number on the ECI website or the Voter Helpline App.</li><li>If your name is missing, contact your local BLO immediately.</li></ul>"
+    },
+    {
+      "title": "Step 3: Know Your Candidates (KYC)",
+      "content": "<p>An informed vote is a powerful vote.</p><ul><li>Download the <strong>ECI KYC App</strong> to review the background of all contesting candidates in your constituency.</li><li>You can view their <strong>Criminal Antecedents</strong>, Financial Assets, and Educational qualifications.</li><li>Candidates are legally required to publish their details in local newspapers.</li></ul>"
+    },
+    {
+      "title": "Step 4: Locate Polling Booth",
+      "content": "<p>You can only cast your vote at your designated Polling Station.</p><ul><li>Get your <strong>Part Number</strong> and <strong>Serial Number</strong> from the Voter Information Slip handed out by the BLO prior to the election.</li><li>You can track the exact Google Maps location of your booth via the Voter Helpline app.</li><li><strong>Note:</strong> <span class='jargon' data-term='MCC'>MCC</span> requires all parties to campaign 100 meters away from the booth.</li></ul>"
+    },
+    {
+      "title": "Step 5: Polling Day Rules",
+      "content": "<p>Ensure you bring the correct documents. Mobile phones are <strong>STRICTLY PROHIBITED</strong> inside the booth.</p><ul><li><strong>Primary ID:</strong> Your original <span class='jargon' data-term='EPIC'>EPIC</span> card.</li><li><strong>Lost EPIC?</strong> You can use 12 alternative IDs, such as your Aadhar Card, Driving License, Passport, or PAN Card.</li><li>A Voter Information slip is <strong>not</strong> a valid proof of identity.</li></ul>"
+    },
+    {
+      "title": "Step 6: Inside the Booth",
+      "content": "<p>The actual voting process takes less than a minute.</p><ul><li>First polling officer checks your ID. Second officer marks your finger with indelible ink and gives a voter slip.</li><li>Proceed to the <span class='jargon' data-term='EVM'>EVM</span> compartment. Press the blue button against the candidate of your choice (or <span class='jargon' data-term='NOTA'>NOTA</span>).</li><li><strong>Crucial:</strong> Look at the <span class='jargon' data-term='VVPAT'>VVPAT</span> glass window. It will display a printed slip of your vote for exactly 7 seconds before cutting it.</li></ul>"
+    }
+  ],
+  "myths": [
+    {
+      "id": 1,
+      "query": "EVMs can be hacked using Bluetooth.",
+      "reality": "EVMs are standalone machines with no radio frequency or wireless communication capabilities. They cannot be connected via Bluetooth, Wi-Fi, or the internet."
+    },
+    {
+      "id": 2,
+      "query": "VVPAT slips can be manipulated.",
+      "reality": "The VVPAT system provides a physical paper trail. Slips are stored in a secured box and can be tallied against EVM counts if there is a dispute, ensuring complete transparency."
+    },
+    {
+      "id": 3,
+      "query": "I can vote anywhere if I have a Voter ID.",
+      "reality": "You can only vote at the designated polling booth where you are registered. Your name must be on the electoral roll of that specific constituency."
+    },
+    {
+      "id": 4,
+      "query": "NRI voters can vote online.",
+      "reality": "For the Assembly Elections, online voting is not permitted. Eligible NRIs must be physically present at their registered reporting booth in India to vote."
+    }
+  ],
+  "jargon": {
+    "VVPAT": "Voter Verifiable Paper Audit Trail - A machine that prints a slip showing your vote choice.",
+    "EVM": "Electronic Voting Machine - The secure device used to cast your vote.",
+    "MCC": "Model Code of Conduct - Guidelines by the ECI regulating political parties and candidates.",
+    "EPIC": "Electors Photo Identity Card - The official term for your Voter ID card.",
+    "NVSP": "National Voters Service Portal - The chief website for voter registration.",
+    "NOTA": "None Of The Above - Option to reject all candidates in the list."
+  }
+}
