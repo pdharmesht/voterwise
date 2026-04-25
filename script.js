@@ -339,7 +339,7 @@ window.answerQuiz = function(isYes) {
     // Animate Circle Score
     const circle = document.getElementById('score-circle');
     const text = document.getElementById('score-text');
-    circle.style.background = `conic-gradient(var(--color-primary) ${score * 3.6}deg, var(--color-border) 0deg)`;
+    circle.style.background = `conic-gradient(var(--color-accent) ${score * 3.6}deg, var(--color-border) 0deg)`;
     text.innerText = score + "%";
 }
 
